@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_System_Admin_Creation</fullName>
+    <active>true</active>
+    <description>Prevent the creation of user with &quot;System Administrator&quot; profile if the creator has a &quot;Standard User&quot; profile.</description>
+    <errorConditionFormula>($Profile.Name  = &apos;Standard User&apos;)  &amp;&amp;
+(Profile.Name = &apos;System Administrator&apos;)</errorConditionFormula>
+    <errorMessage>Creating a system administrator is not allowed by a standard user.</errorMessage>
+</ValidationRule>
