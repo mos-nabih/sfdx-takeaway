@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LeftOverVacationDay__c</fullName>
+    <defaultValue>30</defaultValue>
+    <description>Number of left over vacations days to be consumed for a user</description>
+    <externalId>false</externalId>
+    <label>Left Over Vacation Day</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
