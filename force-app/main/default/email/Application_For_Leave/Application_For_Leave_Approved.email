@@ -1,0 +1,18 @@
+<messaging:emailTemplate subject="Your application for leave has been approved!" recipientType="User" relatedToType="ApplicationForLeave__c">
+    <messaging:htmlEmailBody >
+        <html>
+            <body>
+                <p>Dear {!relatedTo.RequesterFirstName__c},</p>
+                <p>
+                    Your requested leave from&nbsp;<apex:outputField value="{!relatedTo.StartDate__c}"/> to&nbsp;<apex:outputField value="{!relatedTo.EndDate__c}"/> of type "<apex:outputField value="{!relatedTo.Type__c}"/>" has been approved.
+                    Your remaining balance of left over days has been updated from&nbsp;<apex:outputField value="{!relatedTo.PreviousLeftOverVacationDay__c}" /> to&nbsp;<apex:outputField value="{!relatedTo.LeftOverVacationDay__c}"/>.
+                </p>
+                <p>Kind Regards</p>
+                <apex:image id="takeawayLogo"
+                    width="50" 
+                    height="50"
+                    value="https://mos-takeaway-test-dev-ed--c.documentforce.com/servlet/servlet.ImageServer?id=015B0000000xvx2&oid=00DB0000000U7a7"/>
+            </body>
+        </html>
+    </messaging:htmlEmailBody>
+</messaging:emailTemplate>

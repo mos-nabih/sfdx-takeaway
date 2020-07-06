@@ -1,0 +1,18 @@
+<messaging:emailTemplate subject="Sorry your application for leave has not been approved!" recipientType="User" relatedToType="ApplicationForLeave__c">
+    <messaging:htmlEmailBody >
+        <html>
+            <body>
+                <p>Dear {!relatedTo.RequesterFirstName__c},</p>
+                <p>
+                    Sorry, your requested leave from&nbsp;<apex:outputField value="{!relatedTo.StartDate__c}"/> to&nbsp;<apex:outputField value="{!relatedTo.EndDate__c}"/> of type "<apex:outputField value="{!relatedTo.Type__c}"/>" has not been approved.
+                    Your remaining balance of left over days is still&nbsp;<apex:outputField value="{!relatedTo.LeftOverVacationDay__c}"/>.
+                </p>
+                <p>Kind regards</p>
+                <apex:image id="takeawayLogo"
+                    width="50" 
+                    height="50"
+                    value="https://res-5.cloudinary.com/crunchbase-production/image/upload/c_lpad,f_auto,q_auto:eco/v1476264432/idjfq2rjtwafutm43hmn.png"/>
+            </body>
+        </html>
+    </messaging:htmlEmailBody>
+</messaging:emailTemplate>

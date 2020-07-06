@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Application_For_Leave_Approved_Notification</fullName>
+        <description>Application for Leave Approved Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Application_For_Leave/Application_For_Leave_Approved</template>
+    </alerts>
+    <alerts>
+        <fullName>Application_For_Leave_Not_Approved_Notification</fullName>
+        <description>Application for Leave Not Approved Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Application_For_Leave/Application_For_Leave_Not_Approved</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Set_To_Approved</fullName>
+        <description>Set the status to Approved.</description>
+        <field>Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Set to &quot;Approved&quot;</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_To_In_Progress</fullName>
+        <description>Set the status to in progress.</description>
+        <field>Status__c</field>
+        <literalValue>In Progress</literalValue>
+        <name>Set to &quot;In Progress&quot;</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_To_Not_Approved</fullName>
+        <description>Set the status to not approved.</description>
+        <field>Status__c</field>
+        <literalValue>Not Approved</literalValue>
+        <name>Set to &quot;Not Approved&quot;</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+    </fieldUpdates>
+</Workflow>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <available>true</available>
+    <description>Notification for to notify the requester that the an application for leave request is not approved.</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Application for Leave: Not Approved</name>
+    <style>none</style>
+    <subject>Your application for leave has been approved!</subject>
+    <type>visualforce</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

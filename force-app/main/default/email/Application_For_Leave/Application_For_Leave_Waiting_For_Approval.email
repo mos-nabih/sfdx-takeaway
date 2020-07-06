@@ -1,0 +1,7 @@
+Hello there,
+
+
+There is an application for leave request that requires your approval.
+
+Click here for more information:
+{!ApprovalRequest.Internal_URL}
