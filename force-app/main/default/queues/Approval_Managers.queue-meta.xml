@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Approval Managers</name>
+    <queueMembers>
+        <users>
+            <user>mostafa.anm91-8g1n@force.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>ApplicationForLeave__c</sobjectType>
+    </queueSobject>
+</Queue>
