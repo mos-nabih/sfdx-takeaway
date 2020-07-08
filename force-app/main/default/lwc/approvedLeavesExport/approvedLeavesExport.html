@@ -1,0 +1,25 @@
+<template>
+  <div class="slds-grid">
+    <div class="slds-col slds-size_2-of-3">
+      <div class="slds-m-left_x-small">
+        <lightning-card>
+          <lightning-button
+            variant="brand-outline"
+            label="Export"
+            slot="actions"
+            onclick={navigateToPdfPage}
+          ></lightning-button>
+
+          <h3 slot="title">
+            <lightning-icon
+              icon-name="doctype:pdf"
+              size="small"
+            ></lightning-icon>
+
+            <span class="slds-p-left_small">Yearly approved leaves</span>
+          </h3>
+        </lightning-card>
+      </div>
+    </div>
+  </div>
+</template>
