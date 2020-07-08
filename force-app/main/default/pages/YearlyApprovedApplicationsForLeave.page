@@ -1,0 +1,110 @@
+<apex:page
+  controller="ApplicationForLeaveController"
+  standardStylesheets="false"
+  applyHtmlTag="false"
+  showHeader="false"
+  renderAs="PDF"
+>
+  <head>
+    <style type="text/CSS">
+      body {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      .center {
+        text-align: center;
+      }
+
+      .table-bordered {
+        border: 1px solid #000;
+        border-collapse: collapse;
+        font-size: 0.7em;
+      }
+
+      thead > tr > th {
+        vertical-align: bottom;
+        border: 1px solid #000;
+        border-spacing: 0;
+        text-align: center;
+        border-collapse: collapse;
+        background: #202d79;
+        color: white;
+      }
+
+      td {
+        vertical-align: bottom;
+        border: 1px solid #000;
+        border-spacing: 0;
+        border-collapse: collapse;
+        text-align: center;
+      }
+
+      .header > td {
+        font-weight: bold;
+        background: #c4c4c4;
+      }
+
+      .echoArea > td {
+        padding: 10px;
+      }
+
+      @page {
+        size: letter;
+        margin: 25mm;
+        margin-top: 0.8cm;
+
+        @bottom-center {
+          content: "Page " counter(page) " of " counter(pages);
+        }
+      }
+
+      .page-break {
+        display: block;
+        page-break-after: always;
+      }
+
+      body {
+        font-family: Arial Unicode MS;
+      }
+    </style>
+  </head>
+
+  <body>
+    <img src="{!$Resource.TakeawayLogo}" title="logo" width="50" height="50" />
+    <br />
+    <br />
+    <h4>
+      Yearly approved applications for leave for {!$User.FirstName}
+      {!$User.LastName} as of
+      <apex:outputText value="{0, date, d MMMM yyyy}">
+        <apex:param value="{!today()}" /> </apex:outputText
+      >:
+    </h4>
+    <table width="100%" class="table-bordered">
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Duration</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <apex:repeat value="{!applicationsForLeave}" var="applicationForLeave">
+          <tr>
+            <td><apex:outputField value="{!applicationForLeave.Type__c}" /></td>
+            <td>
+              <apex:outputField value="{!applicationForLeave.Duration__c}" />
+            </td>
+            <td>
+              <apex:outputField value="{!applicationForLeave.StartDate__c}" />
+            </td>
+            <td>
+              <apex:outputField value="{!applicationForLeave.EndDate__c}" />
+            </td>
+          </tr>
+        </apex:repeat>
+      </tbody>
+    </table>
+  </body>
+</apex:page>
