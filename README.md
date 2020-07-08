@@ -1,58 +1,62 @@
-# Salesforce App
+# SFDX Leave Management App
 
-This guide helps Salesforce developers who are new to Visual Studio Code go from zero to a deployed app using Salesforce Extensions for VS Code and Salesforce CLI.
+## Abstract Application Architecture
 
-## Part 1: Choosing a Development Model
+This application is build declaratively as well as a programmatically.
 
-There are two types of developer processes or models supported in Salesforce Extensions for VS Code and Salesforce CLI. These models are explained below. Each model offers pros and cons and is fully supported.
+The following things are good to have:
 
-### Package Development Model
+- [Trigger Framework](https://github.com/krigi/Lightweight-Trigger-Framework) (implemented).
+- Persistent logger object for error handling (not implemented).
+- PMD static code analysis (not implemented).
 
-The package development model allows you to create self-contained applications or libraries that are deployed to your org as a single package. These packages are typically developed against source-tracked orgs called scratch orgs. This development model is geared toward a more modern type of software development process that uses org source tracking, source control, and continuous integration and deployment.
+The point of enty for the user is an app with the following:
 
-If you are starting a new project, we recommend that you consider the package development model. To start developing with this model in Visual Studio Code, see [Package Development Model with VS Code](https://forcedotcom.github.io/salesforcedx-vscode/articles/user-guide/package-development-model). For details about the model, see the [Package Development Model](https://trailhead.salesforce.com/en/content/learn/modules/sfdx_dev_model) Trailhead module.
+- `Leave_Managment` -> an app that is the point of entry for user.
+- `applyForLeave` -> LWC to create a record of `ApplicationForLeave__c`.
+- `ApplicationForLeaveTrigger` -> a trigger to handle validations and submit a record for approval.
+- `ApplicationForLeave__c.Application_For_Leave_Request` -> an approval process to handle the approval steps and notify the user via email about the approval or rejection.
 
-If you are developing against scratch orgs, use the command `SFDX: Create Project` (VS Code) or `sfdx force:project:create` (Salesforce CLI)  to create your project. If you used another command, you might want to start over with that command.
+- `approvedLeavesExport` -> LWC to redirect to a visual force PDF page.
+- `YearlyApprovedApplicationsForLeave` -> a visualforce page to handle the pdf rendering.
+- `ApplicationForLeaveController` -> a visualforce page controller to get a list of records for the PDF.
 
-When working with source-tracked orgs, use the commands `SFDX: Push Source to Org` (VS Code) or `sfdx force:source:push` (Salesforce CLI) and `SFDX: Pull Source from Org` (VS Code) or `sfdx force:source:pull` (Salesforce CLI). Do not use the `Retrieve` and `Deploy` commands with scratch orgs.
+## Demo
 
-### Org Development Model
+Imagine we have a user called John doe, he wants to apply for a leave or export his approved leaves!
 
-The org development model allows you to connect directly to a non-source-tracked org (sandbox, Developer Edition (DE) org, Trailhead Playground, or even a production org) to retrieve and deploy code directly. This model is similar to the type of development you have done in the past using tools such as Force.com IDE or MavensMate.
+### Step 1: He goes to the app...
 
-To start developing with this model in Visual Studio Code, see [Org Development Model with VS Code](https://forcedotcom.github.io/salesforcedx-vscode/articles/user-guide/org-development-model). For details about the model, see the [Org Development Model](https://trailhead.salesforce.com/content/learn/modules/org-development-model) Trailhead module.
+![app](docs/img/app.png)
 
-If you are developing against non-source-tracked orgs, use the command `SFDX: Create Project with Manifest` (VS Code) or `sfdx force:project:create --manifest` (Salesforce CLI) to create your project. If you used another command, you might want to start over with this command to create a Salesforce DX project.
+### Step 2: Request 5 days off... (notice also the export functionality)
 
-When working with non-source-tracked orgs, use the commands `SFDX: Deploy Source to Org` (VS Code) or `sfdx force:source:deploy` (Salesforce CLI) and `SFDX: Retrieve Source from Org` (VS Code) or `sfdx force:source:retrieve` (Salesforce CLI). The `Push` and `Pull` commands work only on orgs with source tracking (scratch orgs).
+![lwc](docs/img/lwc.png)
 
-## The `sfdx-project.json` File
+### Step 3: Anyone in the approval managers queue gets notified via email...
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
+![approver notification](docs/img/approver_notification.png)
 
-The most important parts of this file for getting started are the `sfdcLoginUrl` and `packageDirectories` properties.
+### Step 4: An approval manager can review the application for leave...
 
-The `sfdcLoginUrl` specifies the default login URL to use when authorizing an org.
+![request pending](docs/img/request_pending.png)
 
-The `packageDirectories` filepath tells VS Code and Salesforce CLI where the metadata files for your project are stored. You need at least one package directory set in your file. The default setting is shown below. If you set the value of the `packageDirectories` property called `path` to `force-app`, by default your metadata goes in the `force-app` directory. If you want to change that directory to something like `src`, simply change the `path` value and make sure the directory you’re pointing to exists.
+### Step 5.a: If the request is approved by the approval manager...
 
-```json
-"packageDirectories" : [
-    {
-      "path": "force-app",
-      "default": true
-    }
-]
-```
+![approved request](docs/img/request_approved.png)
 
-## Part 2: Working with Source
+### Step 6.a: John Doe gets notified via email about the approval...
 
-For details about developing against scratch orgs, see the [Package Development Model](https://trailhead.salesforce.com/en/content/learn/modules/sfdx_dev_model) module on Trailhead or [Package Development Model with VS Code](https://forcedotcom.github.io/salesforcedx-vscode/articles/user-guide/package-development-model).
+![approved notification](docs/img/approved_notification.png)
 
-For details about developing against orgs that don’t have source tracking, see the [Org Development Model](https://trailhead.salesforce.com/content/learn/modules/org-development-model) module on Trailhead or [Org Development Model with VS Code](https://forcedotcom.github.io/salesforcedx-vscode/articles/user-guide/org-development-model).
+### Step 5.b: If the request is NOT approved by the approval manager...
 
-## Part 3: Deploying to Production
+![rejected request](docs/img/request_rejected.png)
 
-Don’t deploy your code to production directly from Visual Studio Code. The deploy and retrieve commands do not support transactional operations, which means that a deployment can fail in a partial state. Also, the deploy and retrieve commands don’t run the tests needed for production deployments. The push and pull commands are disabled for orgs that don’t have source tracking, including production orgs.
+### Step 6.b: John Doe gets notified via email about the rejection...
 
-Deploy your changes to production using [packaging](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_dev2gp.htm) or by [converting your source](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference_force_source.htm#cli_reference_convert) into metadata format and using the [metadata deploy command](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference_force_mdapi.htm#cli_reference_deploy).
+![rejected notification](docs/img/rejected_notification.png)
+
+### Step 7: Finally John Doe can export a list of all approved leaves for the past year... (this is just test data)
+
+![pdf export](docs/img/approved_leaves_pdf.png)
